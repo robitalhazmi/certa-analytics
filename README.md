@@ -2,7 +2,7 @@
 
 > **Verified, reliable digital channel monitoring, automated catalog validation, and lead-response SLA analytics** — built for Indonesian UMKM, digital agencies, and enterprise-inspired operations.
 
-[![CI](https://github.com/OWNER/certa-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/certa-analytics/actions/workflows/ci.yml)
+[![CI](https://github.com/robitalhazmi/certa-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/robitalhazmi/certa-analytics/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## Architecture Overview
