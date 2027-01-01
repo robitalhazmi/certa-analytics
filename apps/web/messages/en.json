@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "title": "Certa Analytics — Digital Channel Monitoring & Lead SLA Analytics",
+    "description": "Lean SaaS platform for digital channel monitoring, automated catalog pricing validation, and lead-response SLA analytics."
+  },
+  "brand": {
+    "name": "Certa Analytics",
+    "tagline": "Verified digital channel monitoring, catalog validation, and lead SLA analytics",
+    "phaseBadge": "Phase 0 · System Foundation"
+  },
+  "controls": {
+    "languageLabel": "Switch language",
+    "localeId": "ID",
+    "localeEn": "EN",
+    "switchToEn": "Switch to English",
+    "switchToId": "Switch to Bahasa Indonesia",
+    "themeLabel": "Toggle color theme",
+    "lightMode": "Light",
+    "darkMode": "Dark"
+  },
+  "hero": {
+    "title": "Platform Foundation Ready",
+    "subtitle": "Bilingual Next.js shell connected live to the FastAPI backend with strict ≤ 512 MB RAM discipline, Neon PostgreSQL readiness, and a zero-credit-card architecture.",
+    "stackPills": {
+      "frontend": "Next.js App Router + Tailwind",
+      "backend": "FastAPI + Async SQLAlchemy",
+      "memory": "≤ 512 MB Container Cap",
+      "bilingual": "Bahasa Indonesia Default"
+    }
+  },
+  "health": {
+    "title": "Live Backend Connectivity",
+    "description": "Verifying GET /api/v1/health in real time via TanStack Query.",
+    "refresh": "Re-check",
+    "refreshing": "Checking...",
+    "endpointLabel": "API Endpoint",
+    "status": {
+      "ok": "Healthy (OK)",
+      "degraded": "Degraded",
+      "checking": "Checking...",
+      "unreachable": "Unreachable"
+    },
+    "metrics": {
+      "appVersion": "Service & Version",
+      "environment": "Environment",
+      "database": "Database Connectivity",
+      "dbLatency": "DB Latency",
+      "memory": "Memory Usage (RSS)",
+      "memoryCap": "of {limit} MB limit",
+      "storage": "Storage Adapter",
+      "checkedAt": "Last checked"
+    },
+    "dbStatus": {
+      "connected": "Connected",
+      "disconnected": "Disconnected",
+      "not_configured": "Not Configured"
+    },
+    "storageBackends": {
+      "local": "Local Volume (Swappable)",
+      "supabase": "Supabase Storage"
+    },
+    "errorTitle": "Unable to reach FastAPI backend",
+    "errorHint": "Ensure the API server is running at the URL above and CORS_ORIGINS allows this frontend origin."
+  },
+  "roadmap": {
+    "sectionTitle": "Core Module Roadmap",
+    "sectionSubtitle": "Each phase builds incrementally on top of this Phase 0 foundation.",
+    "phase1": {
+      "badge": "Phase 1 · Next",
+      "title": "Channel Monitoring & Status Pages",
+      "description": "HTTP/SSL/API uptime checks, chatbot webhook probes, Telegram/Email alerts, multi-tenant auth, and IDR billing via Mayar.id."
+    },
+    "phase2": {
+      "badge": "Phase 2",
+      "title": "Automated Catalog & Pricing Validator",
+      "description": "Excel/CSV ingestion powered by Polars & Pandera, statistical price anomaly detection, live URL cross-checks, and highlighted .xlsx exports."
+    },
+    "phase3": {
+      "badge": "Phase 3",
+      "title": "Lead SLA Analytics & Demo Mode",
+      "description": "DuckDB + Apache ECharts dashboards for <15 min SLA compliance, executive Excel/Tableau data-mart exports, and a 125-outlet automotive sandbox."
+    }
+  },
+  "footer": {
+    "note": "Certa Analytics · Lean Hybrid Architecture (≤ 512 MB RAM)"
+  }
+}

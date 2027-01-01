@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "title": "Certa Analytics — Pemantauan Kanal Digital & Analitik SLA",
+    "description": "Platform SaaS ringan untuk pemantauan kanal digital, validasi katalog harga otomatis, dan analitik SLA respons prospek."
+  },
+  "brand": {
+    "name": "Certa Analytics",
+    "tagline": "Pemantauan kanal digital, validasi katalog, dan analitik SLA terverifikasi",
+    "phaseBadge": "Fase 0 · Fondasi Sistem"
+  },
+  "controls": {
+    "languageLabel": "Ubah bahasa",
+    "localeId": "ID",
+    "localeEn": "EN",
+    "switchToEn": "Ganti ke Bahasa Inggris",
+    "switchToId": "Ganti ke Bahasa Indonesia",
+    "themeLabel": "Ubah tema tampilan",
+    "lightMode": "Terang",
+    "darkMode": "Gelap"
+  },
+  "hero": {
+    "title": "Fondasi Platform Siap Beroperasi",
+    "subtitle": "Shell Next.js dwibahasa terhubung langsung ke backend FastAPI dengan disiplin memori ≤ 512 MB, database Neon PostgreSQL, dan arsitektur tanpa kartu kredit.",
+    "stackPills": {
+      "frontend": "Next.js App Router + Tailwind",
+      "backend": "FastAPI + SQLAlchemy Async",
+      "memory": "Batas Kontainer ≤ 512 MB",
+      "bilingual": "Default Bahasa Indonesia"
+    }
+  },
+  "health": {
+    "title": "Konektivitas Backend Langsung",
+    "description": "Memverifikasi endpoint GET /api/v1/health secara real-time melalui TanStack Query.",
+    "refresh": "Periksa Ulang",
+    "refreshing": "Memeriksa...",
+    "endpointLabel": "Endpoint API",
+    "status": {
+      "ok": "Sehat (OK)",
+      "degraded": "Terdegradasi",
+      "checking": "Memeriksa...",
+      "unreachable": "Tidak Terjangkau"
+    },
+    "metrics": {
+      "appVersion": "Layanan & Versi",
+      "environment": "Lingkungan",
+      "database": "Koneksi Database",
+      "dbLatency": "Latensi DB",
+      "memory": "Penggunaan Memori (RSS)",
+      "memoryCap": "dari batas {limit} MB",
+      "storage": "Adaptor Penyimpanan",
+      "checkedAt": "Terakhir diperiksa"
+    },
+    "dbStatus": {
+      "connected": "Terhubung",
+      "disconnected": "Terputus",
+      "not_configured": "Belum Dikonfigurasi"
+    },
+    "storageBackends": {
+      "local": "Volume Lokal (Swappable)",
+      "supabase": "Supabase Storage"
+    },
+    "errorTitle": "Gagal menghubungi backend FastAPI",
+    "errorHint": "Pastikan server API berjalan pada URL di atas dan CORS_ORIGINS mengizinkan origin frontend ini."
+  },
+  "roadmap": {
+    "sectionTitle": "Peta Jalan Modul Inti",
+    "sectionSubtitle": "Setiap fase dibangun bertahap di atas fondasi Fase 0 ini.",
+    "phase1": {
+      "badge": "Fase 1 · Berikutnya",
+      "title": "Pemantauan Kanal & Halaman Status",
+      "description": "Uptime HTTP/SSL/API, pemeriksaan webhook chatbot, notifikasi Telegram/Email, autentikasi multi-tenant, serta paket IDR via Mayar.id."
+    },
+    "phase2": {
+      "badge": "Fase 2",
+      "title": "Validator Katalog & Harga Otomatis",
+      "description": "Validasi berkas Excel/CSV dengan Polars & Pandera, deteksi anomali harga statistik, pemeriksaan tautan langsung, dan ekspor perbaikan .xlsx."
+    },
+    "phase3": {
+      "badge": "Fase 3",
+      "title": "Analitik SLA Prospek & Mode Demo",
+      "description": "Analitik DuckDB + Apache ECharts untuk kepatuhan SLA <15 menit, ekspor laporan eksekutif/Tableau, dan sandbox 125 cabang otomotif."
+    }
+  },
+  "footer": {
+    "note": "Certa Analytics · Arsitektur Hibrida Ringan (≤ 512 MB RAM)"
+  }
+}
