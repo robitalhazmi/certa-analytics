@@ -7,21 +7,23 @@ Track progress sequentially in Antigravity IDE. Keep PRs small, tested, and alig
 ## Phase 0: Repository, Local Linux Setup & Cloud Foundation
 - [x] **0.1 GitHub Repo Setup:**
   - [x] Add `MIT` license, `.gitignore`, `.editorconfig`, `README.md`, `AGENTS.md`, `docs/`, PR/Issue templates, Dependabot config, and local branches (`main` → `develop` → `feat/phase0-foundation`).
-  - [x] Create public GitHub repo `certa-analytics`, push branches (`main`, `develop`, `feat/phase0-foundation`), and configure branch protection + security scanning (Dependabot alerts/updates, Secret Scanning, push protection) on `main` + `develop`.
-- [x] **0.2 Monorepo Scaffold:** Initialize `apps/web` (Next.js App Router + TypeScript + Tailwind + Shadcn/UI + `next-intl` + Light/Dark & `id`/`en` toggles + TanStack Query), `apps/api` (Python 3.12 + `uv` + FastAPI + Async SQLAlchemy/Alembic + Pydantic Settings + Structlog + `LocalStorageAdapter` + Ruff + Mypy + Pytest + multi-stage `Dockerfile`), `packages/demo-data` placeholder, `docker-compose.yml`, and `Makefile`.
+  - [x] Create public GitHub repo `robitalhazmi/certa-analytics`, push branches (`main`, `develop`), merge Phase 0 via PR #1 & PR #2, and configure branch protection + security scanning (Dependabot alerts/updates, Secret Scanning, push protection) on `main` + `develop`.
+- [x] **0.2 Monorepo Scaffold:** Initialize `apps/web` (Next.js 16 App Router + TypeScript + Tailwind v4 + Shadcn/UI + `next-intl` + Light/Dark & `id`/`en` toggles + TanStack Query), `apps/api` (Python 3.12 + `uv` + FastAPI + Async SQLAlchemy/Alembic + Pydantic Settings + Structlog + `LocalStorageAdapter` + Ruff + Mypy + Pytest + multi-stage `Dockerfile`), `packages/demo-data` placeholder, `docker-compose.yml`, and `Makefile`.
 - [ ] **0.3 Cloud Services Provisioning (Zero CC):**
-  - [ ] *(Manual)* Create **Neon PostgreSQL** project (`dev` and `prod` branches) and copy `DATABASE_URL`.
-  - [ ] *(Manual)* Create **Coolify** service for `apps/api` with `Dockerfile`, `512m` memory limit, persistent volume `/data/files`, and `sslip.io` HTTPS domain.
+  - [x] Create **Neon PostgreSQL** project (`certa-analytics` / `gentle-firefly-54868643`, Postgres 17, `aws-ap-southeast-1`) with `prod` (default) and `dev` branches, wire `dev` `DATABASE_URL` into gitignored `apps/api/.env`, and verify live connectivity.
+  - [x] Create **Coolify** service (`certa-analytics-api`) for `apps/api` with `Dockerfile`, `512m` memory / `0.5` CPU limit, persistent volume `/data/files`, Neon `prod` `DATABASE_URL`, and `https://api-certa.robitalhazmi.com` (Cloudflare DNS-only `A` → `34.128.118.155` + Let's Encrypt HTTPS).
   - [ ] *(Manual)* Connect `apps/web` to **Vercel** (or Cloudflare Pages) with `NEXT_PUBLIC_API_URL`.
-- [x] **0.4 CI Pipeline:** Add `.github/workflows/ci.yml` running `ruff`, `mypy`, `pytest`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, and FastAPI Docker build + 512 MB smoke test on every PR.
+- [x] **0.4 CI Pipeline:** Add `.github/workflows/ci.yml` running `ruff`, `mypy`, `pytest`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, and FastAPI Docker build + 512 MB smoke test on every PR (verified green on PR #1 & PR #2).
 - [ ] **0.5 Health Check Verification:**
-  - [x] Implement and verify `GET /api/v1/health` (+ `/health` alias) locally with Docker Compose PostgreSQL (`58.28 MiB / 512 MiB` RAM) and live `apps/web` connectivity shell.
-  - [ ] *(Manual)* Deploy `/api/v1/health` & `/health` on Coolify (`sslip.io`) and verify end-to-end connection from hosted `apps/web`.
+  - [x] Implement and verify `GET /api/v1/health` (+ `/health` alias) locally against Docker Compose PostgreSQL (`58.28 MiB / 512 MiB` RAM) and live Neon `dev` (`aws-ap-southeast-1`, `80.09 MB / 512 MB` RSS), plus `apps/web` live TanStack Query health panel.
+  - [ ] Deploy `apps/web` (Vercel / Cloudflare Pages) and verify end-to-end connection to `https://api-certa.robitalhazmi.com/api/v1/health` *(backend HTTPS `/api/v1/health` already verified live: `status: "ok"`, Neon prod `connected` at `100.61 ms`, `74.46 MB / 512 MB` RSS)*.
 
 ---
 
 ## Phase 1: Channel Monitoring, Status Pages, Auth & IDR Billing (MVP Launch)
-- [ ] **1.1 Database & Migrations:** Configure SQLAlchemy 2.0 async engine + Alembic; create initial migrations for `users`, `workspaces`, `workspace_members`, `api_keys`, `monitors`, `check_results`, and `alert_channels`.
+- [ ] **1.1 Database & Migrations:**
+  - [x] Configure SQLAlchemy 2.0 async engine (`apps/api/app/db/session.py`), `Base` metadata (`apps/api/app/db/base.py`), and async Alembic (`apps/api/alembic/env.py`) with Neon TLS normalization.
+  - [ ] Create ORM models and initial migrations for `users`, `workspaces`, `workspace_members`, `api_keys`, `monitors`, `check_results`, and `alert_channels`.
 - [ ] **1.2 FastAPI Auth & Multi-Tenancy:**
   - [ ] Implement Email/Password registration & login (Argon2id + HTTP-only JWT cookies).
   - [ ] Implement Google OAuth2 login flow.
@@ -33,8 +35,8 @@ Track progress sequentially in Antigravity IDE. Keep PRs small, tested, and alig
   - [ ] Build Telegram Bot alert sender + workspace chat ID linking.
   - [ ] Build Email alert sender (Resend/SMTP) and Outgoing Webhook dispatcher (WhatsApp gateway / Discord / Slack).
 - [ ] **1.5 Frontend App Shell & i18n:**
-  - [ ] Set up `next-intl` with Bahasa Indonesia (`id`) default and English (`en`) toggle.
-  - [ ] Build Light-first / Dark-toggle dashboard layout, Monitor CRUD UI, and Apache ECharts latency/uptime charts.
+  - [x] Set up `next-intl` with Bahasa Indonesia (`id`) default (`apps/web/messages/id.json`) and English (`en`) toggle (`apps/web/messages/en.json`, `LanguageToggle`).
+  - [ ] Build Light-first / Dark-toggle dashboard layout, Monitor CRUD UI, and Apache ECharts latency/uptime charts *(Light/Dark `next-themes` + Shadcn/UI base tokens already implemented; dashboard layout, Monitor CRUD, and ECharts pending)*.
   - [ ] Build public SSR Status Page (`/status/[slug]`).
 - [ ] **1.6 Monetization (Mayar.id):**
   - [ ] Build Pricing page (Free / UMKM Pro / Agency in IDR) and Mayar checkout redirect.
@@ -44,7 +46,7 @@ Track progress sequentially in Antigravity IDE. Keep PRs small, tested, and alig
 ---
 
 ## Phase 2: Automated Catalog, Pricing & Outlet Data Validator
-- [ ] **2.1 Storage Adapter:** Implement `StorageAdapter` in `apps/api/app/services/storage.py` backed by Coolify persistent volume (`/data/files`).
+- [x] **2.1 Storage Adapter:** Implement `StorageAdapter` & `LocalStorageAdapter` in `apps/api/app/services/storage.py` (with path-traversal protection and unit tests) backed by Coolify persistent volume (`/data/files`).
 - [ ] **2.2 Validation Engine (Polars + Pandera):**
   - [ ] Create starter `.xlsx`/`.csv` templates (Products/Pricing & Outlets/Branches).
   - [ ] Implement schema validation (missing required fields, invalid formats, duplicate IDs).
