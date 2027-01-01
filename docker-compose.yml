@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: certa-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-certa}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-certa_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-certa_analytics}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-certa} -d ${POSTGRES_DB:-certa_analytics}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    container_name: certa-api
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: "0.5"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-certa}:${POSTGRES_PASSWORD:-certa_dev_password}@postgres:5432/${POSTGRES_DB:-certa_analytics}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      STORAGE_BACKEND: local
+      STORAGE_PATH: /data/files
+      MEMORY_LIMIT_MB: 512
+    ports:
+      - "8000:8000"
+    volumes:
+      - api_files:/data/files
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  postgres_data:
+  api_files:
