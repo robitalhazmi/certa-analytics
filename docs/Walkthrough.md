@@ -128,3 +128,15 @@ pnpm dev
 - [ ] Completing a test **Mayar.id** QRIS payment upgrades the workspace plan via webhook.
 - [ ] Uploading the sample automotive Excel sheet flags intentional price/missing-field anomalies and downloads a clean highlighted `.xlsx` report.
 - [ ] Clicking **Interactive Demo Mode** loads the 125-outlet dataset without requiring login.
+
+---
+
+## 7. Phase 0 Environment Notes & Deviations (Linux Dev Machine)
+
+Logged during Phase 0 foundation verification on local Linux:
+- **Python 3.12 interpreter path:** On this host, `/usr/local/bin/python3` points to Python 3.9.21 ahead of `/usr/bin/python3.12` (3.12.3), while `uv` (`0.13.0`) is installed at `/home/robit/miniconda3/bin/uv`. Binding `apps/api/.venv` explicitly via `uv sync --python /usr/bin/python3.12 --all-groups` ensures deterministic Python 3.12.3 usage without relying on Conda's Python runtime.
+- **`pnpm` activation:** `pnpm` was not yet active in `PATH`; activated `pnpm@10.11.0` using Node 22's built-in Corepack (`corepack enable pnpm && corepack prepare pnpm@10.11.0 --activate`), matching `packageManager` in `apps/web/package.json`.
+- **Health check endpoint contract:** Canonical health telemetry is served at `GET /api/v1/health` (app metadata, async PostgreSQL connectivity + latency, process RSS vs. 512 MB cap, and storage backend). A root `GET /health` alias delegates to the same handler so Coolify probes and Section 5B URLs continue to work out of the box.
+- **ESLint invocation in `apps/web`:** Next.js `15.5.31` emits a deprecation notice for `next lint`; `apps/web/package.json` invokes `eslint .` directly against `eslint.config.mjs` (`next/core-web-vitals` + `next/typescript`) for clean zero-warning CI runs.
+- **Local Docker Compose & memory baseline:** `docker-compose.yml` provides offline PostgreSQL 16 + a `512m`-capped `certa-api` container (`apps/api/Dockerfile`, `ghcr.io/astral-sh/uv:0.13`, single Uvicorn worker). Verified locally with `GET /api/v1/health` returning `status: "ok"`, `database.status: "connected"` (~3–4 ms), `alembic current` connecting cleanly, and container memory at **58.28 MiB / 512 MiB** (74.42 MiB process RSS).
+- **Phase 0 branch name:** Implemented Phase 0 foundation on `feat/phase0-foundation` branched from `develop` (created from `main`).

@@ -5,14 +5,18 @@ Track progress sequentially in Antigravity IDE. Keep PRs small, tested, and alig
 ---
 
 ## Phase 0: Repository, Local Linux Setup & Cloud Foundation
-- [ ] **0.1 GitHub Repo Setup:** Create public repo `certa-analytics`, add `MIT` license, `.gitignore`, `README.md`, `AGENTS.md`, `docs/`, PR/Issue templates, and configure branch protection on `main` + `develop`.
-- [ ] **0.2 Monorepo Scaffold:** Initialize `apps/web` (Next.js App Router + TypeScript + Tailwind + Shadcn/UI + `next-intl`) and `apps/api` (Python 3.12 + `uv` + FastAPI + Ruff + Pytest).
+- [ ] **0.1 GitHub Repo Setup:**
+  - [x] Add `MIT` license, `.gitignore`, `.editorconfig`, `README.md`, `AGENTS.md`, `docs/`, PR/Issue templates, Dependabot config, and local branches (`main` → `develop` → `feat/phase0-foundation`).
+  - [ ] *(Manual)* Create public GitHub repo `certa-analytics`, push branches, and configure branch protection + security scanning on `main` + `develop`.
+- [x] **0.2 Monorepo Scaffold:** Initialize `apps/web` (Next.js App Router + TypeScript + Tailwind + Shadcn/UI + `next-intl` + Light/Dark & `id`/`en` toggles + TanStack Query), `apps/api` (Python 3.12 + `uv` + FastAPI + Async SQLAlchemy/Alembic + Pydantic Settings + Structlog + `LocalStorageAdapter` + Ruff + Mypy + Pytest + multi-stage `Dockerfile`), `packages/demo-data` placeholder, `docker-compose.yml`, and `Makefile`.
 - [ ] **0.3 Cloud Services Provisioning (Zero CC):**
-  - [ ] Create **Neon PostgreSQL** project (`dev` and `prod` branches) and copy `DATABASE_URL`.
-  - [ ] Create **Coolify** service for `apps/api` with `Dockerfile`, `512m` memory limit, persistent volume `/data/files`, and `sslip.io` HTTPS domain.
-  - [ ] Connect `apps/web` to **Vercel** (or Cloudflare Pages) with `NEXT_PUBLIC_API_URL`.
-- [ ] **0.4 CI Pipeline:** Add `.github/workflows/ci.yml` running `ruff`, `pytest`, `pnpm lint`, and `pnpm typecheck` on every PR.
-- [ ] **0.5 Health Check Verification:** Deploy `/health` endpoint on Coolify and verify end-to-end connection from `apps/web`.
+  - [ ] *(Manual)* Create **Neon PostgreSQL** project (`dev` and `prod` branches) and copy `DATABASE_URL`.
+  - [ ] *(Manual)* Create **Coolify** service for `apps/api` with `Dockerfile`, `512m` memory limit, persistent volume `/data/files`, and `sslip.io` HTTPS domain.
+  - [ ] *(Manual)* Connect `apps/web` to **Vercel** (or Cloudflare Pages) with `NEXT_PUBLIC_API_URL`.
+- [x] **0.4 CI Pipeline:** Add `.github/workflows/ci.yml` running `ruff`, `mypy`, `pytest`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, and FastAPI Docker build + 512 MB smoke test on every PR.
+- [ ] **0.5 Health Check Verification:**
+  - [x] Implement and verify `GET /api/v1/health` (+ `/health` alias) locally with Docker Compose PostgreSQL (`58.28 MiB / 512 MiB` RAM) and live `apps/web` connectivity shell.
+  - [ ] *(Manual)* Deploy `/api/v1/health` & `/health` on Coolify (`sslip.io`) and verify end-to-end connection from hosted `apps/web`.
 
 ---
 
