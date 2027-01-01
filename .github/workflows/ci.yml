@@ -63,6 +63,8 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/web/package.json
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
