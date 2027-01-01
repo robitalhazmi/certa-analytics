@@ -9,14 +9,14 @@ Track progress sequentially in Antigravity IDE. Keep PRs small, tested, and alig
   - [x] Add `MIT` license, `.gitignore`, `.editorconfig`, `README.md`, `AGENTS.md`, `docs/`, PR/Issue templates, Dependabot config, and local branches (`main` → `develop` → `feat/phase0-foundation`).
   - [x] Create public GitHub repo `robitalhazmi/certa-analytics`, push branches (`main`, `develop`), merge Phase 0 via PR #1 & PR #2, and configure branch protection + security scanning (Dependabot alerts/updates, Secret Scanning, push protection) on `main` + `develop`.
 - [x] **0.2 Monorepo Scaffold:** Initialize `apps/web` (Next.js 16 App Router + TypeScript + Tailwind v4 + Shadcn/UI + `next-intl` + Light/Dark & `id`/`en` toggles + TanStack Query), `apps/api` (Python 3.12 + `uv` + FastAPI + Async SQLAlchemy/Alembic + Pydantic Settings + Structlog + `LocalStorageAdapter` + Ruff + Mypy + Pytest + multi-stage `Dockerfile`), `packages/demo-data` placeholder, `docker-compose.yml`, and `Makefile`.
-- [ ] **0.3 Cloud Services Provisioning (Zero CC):**
+- [x] **0.3 Cloud Services Provisioning (Zero CC):**
   - [x] Create **Neon PostgreSQL** project (`certa-analytics` / `gentle-firefly-54868643`, Postgres 17, `aws-ap-southeast-1`) with `prod` (default) and `dev` branches, wire `dev` `DATABASE_URL` into gitignored `apps/api/.env`, and verify live connectivity.
   - [x] Create **Coolify** service (`certa-analytics-api`) for `apps/api` with `Dockerfile`, `512m` memory / `0.5` CPU limit, persistent volume `/data/files`, Neon `prod` `DATABASE_URL`, and `https://api-certa.robitalhazmi.com` (Cloudflare DNS-only `A` → `34.128.118.155` + Let's Encrypt HTTPS).
-  - [ ] *(Manual)* Connect `apps/web` to **Vercel** (or Cloudflare Pages) with `NEXT_PUBLIC_API_URL`.
-- [x] **0.4 CI Pipeline:** Add `.github/workflows/ci.yml` running `ruff`, `mypy`, `pytest`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, and FastAPI Docker build + 512 MB smoke test on every PR (verified green on PR #1 & PR #2).
-- [ ] **0.5 Health Check Verification:**
+  - [x] Deploy `apps/web` to **Cloudflare Workers (`vinext`)** (`certa-analytics-web`, Free tier / Zero CC, custom domain `https://certa.robitalhazmi.com`) with `NEXT_PUBLIC_API_URL=https://api-certa.robitalhazmi.com` and Coolify `CORS_ORIGINS` updated.
+- [x] **0.4 CI Pipeline:** Add `.github/workflows/ci.yml` running `ruff`, `mypy`, `pytest`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm run build:vinext`, and FastAPI Docker build + 512 MB smoke test on every PR (verified green on PR #1–#16).
+- [x] **0.5 Health Check Verification:**
   - [x] Implement and verify `GET /api/v1/health` (+ `/health` alias) locally against Docker Compose PostgreSQL (`58.28 MiB / 512 MiB` RAM) and live Neon `dev` (`aws-ap-southeast-1`, `80.09 MB / 512 MB` RSS), plus `apps/web` live TanStack Query health panel.
-  - [ ] Deploy `apps/web` (Vercel / Cloudflare Pages) and verify end-to-end connection to `https://api-certa.robitalhazmi.com/api/v1/health` *(backend HTTPS `/api/v1/health` already verified live: `status: "ok"`, Neon prod `connected` at `100.61 ms`, `74.46 MB / 512 MB` RSS)*.
+  - [x] Verified live end-to-end production connection from `https://certa.robitalhazmi.com` → `https://api-certa.robitalhazmi.com/api/v1/health` (`200 OK`, `Sehat (OK)`, Neon prod `Terhubung` at ~96–100 ms, `74.75 MB / 512 MB` RSS, zero CORS errors, bilingual `id`/`en` & Light/Dark toggles verified).
 
 ---
 
