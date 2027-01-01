@@ -140,3 +140,10 @@ Logged during Phase 0 foundation verification on local Linux:
 - **ESLint invocation in `apps/web`:** Next.js `15.5.31` emits a deprecation notice for `next lint`; `apps/web/package.json` invokes `eslint .` directly against `eslint.config.mjs` (`next/core-web-vitals` + `next/typescript`) for clean zero-warning CI runs.
 - **Local Docker Compose & memory baseline:** `docker-compose.yml` provides offline PostgreSQL 16 + a `512m`-capped `certa-api` container (`apps/api/Dockerfile`, `ghcr.io/astral-sh/uv:0.13`, single Uvicorn worker). Verified locally with `GET /api/v1/health` returning `status: "ok"`, `database.status: "connected"` (~3–4 ms), `alembic current` connecting cleanly, and container memory at **58.28 MiB / 512 MiB** (74.42 MiB process RSS).
 - **Phase 0 branch name:** Implemented Phase 0 foundation on `feat/phase0-foundation` branched from `develop` (created from `main`).
+- **Production custom domains & Cloudflare Workers (`vinext`):**
+  - **Database (Neon):** Project `certa-analytics` (`gentle-firefly-54868643`, Postgres 17, `aws-ap-southeast-1`) with `prod` (default) and `dev` branches.
+  - **Backend (Coolify):** Service `certa-analytics-api` (`Dockerfile`, `/apps/api`, `512m` RAM / `0.5` CPU, `/data/files` volume) served at `https://api-certa.robitalhazmi.com` (Cloudflare DNS-only `A` → `34.128.118.155` + Let's Encrypt HTTPS).
+  - **Frontend (Cloudflare Workers via `vinext`):** Because Cloudflare Pages only supports static Next.js exports (`output: "export"`), `apps/web` deploys to **Cloudflare Workers** (Free tier, full Next.js 16 SSR for `next-intl` cookies and future `/status/[slug]` SSR) via `vinext` + `cf` (`apps/web/vite.config.ts`, `apps/web/cloudflare.config.ts`) on `https://certa.robitalhazmi.com` with Workers Logs + Traces observability enabled. Redeploy with:
+    ```bash
+    cd apps/web && NEXT_PUBLIC_API_URL=https://api-certa.robitalhazmi.com pnpm run deploy:vinext
+    ```

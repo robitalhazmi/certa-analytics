@@ -76,6 +76,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Generate Cloudflare Worker types
+        run: pnpm exec cf workers types
+
       - name: Lint with ESLint
         run: pnpm lint
 
@@ -86,6 +89,11 @@ jobs:
         env:
           NEXT_PUBLIC_API_URL: http://localhost:8000
         run: pnpm build
+
+      - name: Build Cloudflare Workers (vinext) bundle
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000
+        run: pnpm run build:vinext
 
   docker-build:
     name: docker-build
