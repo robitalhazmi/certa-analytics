@@ -5,9 +5,9 @@ Track progress sequentially in Antigravity IDE. Keep PRs small, tested, and alig
 ---
 
 ## Phase 0: Repository, Local Linux Setup & Cloud Foundation
-- [ ] **0.1 GitHub Repo Setup:**
+- [x] **0.1 GitHub Repo Setup:**
   - [x] Add `MIT` license, `.gitignore`, `.editorconfig`, `README.md`, `AGENTS.md`, `docs/`, PR/Issue templates, Dependabot config, and local branches (`main` → `develop` → `feat/phase0-foundation`).
-  - [ ] *(Manual)* Create public GitHub repo `certa-analytics`, push branches, and configure branch protection + security scanning on `main` + `develop`.
+  - [x] Create public GitHub repo `certa-analytics`, push branches (`main`, `develop`, `feat/phase0-foundation`), and configure branch protection + security scanning (Dependabot alerts/updates, Secret Scanning, push protection) on `main` + `develop`.
 - [x] **0.2 Monorepo Scaffold:** Initialize `apps/web` (Next.js App Router + TypeScript + Tailwind + Shadcn/UI + `next-intl` + Light/Dark & `id`/`en` toggles + TanStack Query), `apps/api` (Python 3.12 + `uv` + FastAPI + Async SQLAlchemy/Alembic + Pydantic Settings + Structlog + `LocalStorageAdapter` + Ruff + Mypy + Pytest + multi-stage `Dockerfile`), `packages/demo-data` placeholder, `docker-compose.yml`, and `Makefile`.
 - [ ] **0.3 Cloud Services Provisioning (Zero CC):**
   - [ ] *(Manual)* Create **Neon PostgreSQL** project (`dev` and `prod` branches) and copy `DATABASE_URL`.
